@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+# runtime control/evidence files (only appear inside target projects)
+AGENT_STOP
+STEER.md
+NEXT_FINDINGS.md

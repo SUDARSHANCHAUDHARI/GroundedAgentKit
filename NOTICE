@@ -1,0 +1,13 @@
+grounded-agent-kit
+Copyright 2026 Sudarshan Chaudhari (SudarshanTechLabs)
+
+This product includes software adapted from:
+
+  cwc-long-running-agents
+  https://github.com/anthropics/cwc-long-running-agents
+  Copyright Anthropic, licensed under the Apache License, Version 2.0.
+
+The grounded build loop (loop.sh) and the evaluator-gated harness pattern are
+derived from that project. Modifications and the Android-specific hooks,
+installer, and templates are Copyright 2026 Sudarshan Chaudhari (SudarshanTechLabs),
+also licensed under the Apache License, Version 2.0.
