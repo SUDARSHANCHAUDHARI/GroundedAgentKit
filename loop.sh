@@ -14,6 +14,16 @@ MAX_ITERS="${MAX_ITERS:-20}"
 
 [ -f "$RESULTS" ] || { echo "No $RESULTS — seed it first, e.g. echo '{\"first-feature\":{\"passes\":false}}' > $RESULTS"; exit 1; }
 
+# True when the verdict's first line is the word PASS, allowing markdown or punctuation
+# around it (**PASS**, `PASS`, PASS.). PASSED_WITH_ERRORS or NOT PASS do not count.
+is_pass() {
+  local first
+  first=$(printf '%s\n' "$1" | head -1 | tr -d '\r')
+  first="${first#"${first%%[[:alnum:]_]*}"}"
+  first="${first%"${first##*[[:alnum:]_]}"}"
+  [ "$first" = "PASS" ]
+}
+
 i=0
 while grep -q '"passes": *false' "$RESULTS"; do
   i=$((i+1))
@@ -29,7 +39,7 @@ while grep -q '"passes": *false' "$RESULTS"; do
   VERDICT=$(claude --agent evaluator -p "Review the most recent commit against its acceptance criteria in PROGRESS.md. Verdict first line: PASS or NEEDS_WORK.")
   echo "$VERDICT"
 
-  if [ "$(printf '%s\n' "$VERDICT" | head -1)" = "PASS" ]; then
+  if is_pass "$VERDICT"; then
     rm -f NEXT_FINDINGS.md
   else
     printf '%s\n' "$VERDICT" > NEXT_FINDINGS.md
