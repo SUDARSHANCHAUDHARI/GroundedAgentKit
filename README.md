@@ -22,6 +22,10 @@ Grounding beats sophistication: nothing passes without evidence.
 - **PROGRESS.md** — seeded from a template
 - `feature-status.json` — `{ "feature": { "passes": false } }`
 
+It also appends any missing ignore patterns for the loop's ephemeral files (`.claude/.evidence-reads`,
+`AGENT_STOP`, `STEER.md`, `NEXT_FINDINGS.md`, `screenshots/`, `*-logcat.txt`) to `<project>/.gitignore`
+and lists the ones it added. That edits a tracked file — review it before committing.
+
 It **prints** (never clobbers) the two manual merges: a hooks block for `.claude/settings.json`
 and a conventions snippet for `CLAUDE.md`.
 
