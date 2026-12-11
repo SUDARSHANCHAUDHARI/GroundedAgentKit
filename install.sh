@@ -11,9 +11,14 @@ DEST="${1:?Usage: ./install.sh /path/to/project}"
 [ -d "$DEST" ] || { echo "No such project dir: $DEST"; exit 1; }
 
 mkdir -p "$DEST/.claude/hooks" "$DEST/.claude/agents"
-cp "$SRC/hooks/"*.sh      "$DEST/.claude/hooks/"
-cp "$SRC/agents/evaluator.md" "$DEST/.claude/agents/"
-chmod +x "$DEST/.claude/hooks/"*.sh
+# Never overwrite a file the project already has; skip it and say so.
+SKIPPED=()
+for f in "$SRC/hooks/"*.sh "$SRC/agents/evaluator.md"; do
+  case "$f" in *.sh) to="$DEST/.claude/hooks/$(basename "$f")" ;; *) to="$DEST/.claude/agents/$(basename "$f")" ;; esac
+  if [ -e "$to" ]; then SKIPPED+=("$to"); continue; fi
+  cp "$f" "$to"
+  case "$to" in *.sh) chmod +x "$to" ;; esac
+done
 
 [ -f "$DEST/PROGRESS.md" ] || cp "$SRC/PROGRESS.template.md" "$DEST/PROGRESS.md"
 [ -f "$DEST/feature-status.json" ] || echo '{}' > "$DEST/feature-status.json"
@@ -30,6 +35,10 @@ echo "✔ Hooks + evaluator installed into $DEST/.claude/"
 if [ ${#ADDED[@]} -gt 0 ]; then
   echo "✔ Appended to $GI (a tracked file — review before committing):"
   printf '    %s\n' "${ADDED[@]}"
+fi
+if [ ${#SKIPPED[@]} -gt 0 ]; then
+  echo "⚠ Skipped (already exist, left untouched — diff against $SRC to merge by hand):"
+  printf '    %s\n' "${SKIPPED[@]}"
 fi
 echo
 echo "TWO MANUAL MERGE STEPS (kept manual so nothing is overwritten):"
