@@ -21,11 +21,16 @@ chmod +x "$DEST/.claude/hooks/"*.sh
 # gitignore the ephemeral evidence + control files
 GI="$DEST/.gitignore"
 touch "$GI"
+ADDED=()
 for pat in ".claude/.evidence-reads" "AGENT_STOP" "STEER.md" "NEXT_FINDINGS.md" "screenshots/" "*-logcat.txt"; do
-  grep -qxF "$pat" "$GI" 2>/dev/null || echo "$pat" >> "$GI"
+  grep -qxF "$pat" "$GI" 2>/dev/null || { echo "$pat" >> "$GI"; ADDED+=("$pat"); }
 done
 
 echo "✔ Hooks + evaluator installed into $DEST/.claude/"
+if [ ${#ADDED[@]} -gt 0 ]; then
+  echo "✔ Appended to $GI (a tracked file — review before committing):"
+  printf '    %s\n' "${ADDED[@]}"
+fi
 echo
 echo "TWO MANUAL MERGE STEPS (kept manual so nothing is overwritten):"
 echo "  1. Merge the hooks block from:  $SRC/settings.json"
