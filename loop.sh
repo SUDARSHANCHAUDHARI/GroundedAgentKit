@@ -11,6 +11,8 @@ set -uo pipefail
 
 RESULTS="${RESULTS_FILE:-feature-status.json}"
 MAX_ITERS="${MAX_ITERS:-20}"
+# A non-number makes the -gt test below error out (false), so the cap would never fire.
+case "$MAX_ITERS" in ''|*[!0-9]*) echo "MAX_ITERS must be a whole number, got: $MAX_ITERS"; exit 1 ;; esac
 
 [ -f "$RESULTS" ] || { echo "No $RESULTS — seed it first, e.g. echo '{\"first-feature\":{\"passes\":false}}' > $RESULTS"; exit 1; }
 
