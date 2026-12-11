@@ -40,7 +40,8 @@ echo '{"onboarding-screen":{"passes":false}}' > /path/to/project/feature-status.
 ```
 
 `loop.sh` runs builder → evaluator each iteration, feeding `NEEDS_WORK` findings back via
-`NEXT_FINDINGS.md`, until no feature is `"passes": false` (or `MAX_ITERS`, default 20).
+`NEXT_FINDINGS.md`, until no feature is `"passes": false` and the last verdict was `PASS`
+(or `MAX_ITERS`, default 20).
 Stop any time with `touch AGENT_STOP`.
 
 ## Requirements

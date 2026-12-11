@@ -27,7 +27,9 @@ is_pass() {
 }
 
 i=0
-while grep -q '"passes": *false' "$RESULTS"; do
+# NEXT_FINDINGS.md exists only while the last verdict was not PASS, so the loop cannot exit on
+# the builder's own "passes": true flip while the evaluator's findings are unresolved.
+while grep -q '"passes": *false' "$RESULTS" || [ -f NEXT_FINDINGS.md ]; do
   i=$((i+1))
   [ "$i" -gt "$MAX_ITERS" ] && { echo "Hit MAX_ITERS=$MAX_ITERS; stopping."; break; }
   [ -e AGENT_STOP ] && { echo "AGENT_STOP present; stopping."; break; }
@@ -49,4 +51,9 @@ while grep -q '"passes": *false' "$RESULTS"; do
 done
 
 echo "Loop done after $i iteration(s). Remaining false rows:"
-grep '"passes": *false' "$RESULTS" || echo "  none — all features pass."
+grep '"passes": *false' "$RESULTS" || echo "  none."
+if [ -f NEXT_FINDINGS.md ]; then
+  echo "Last verdict was not PASS — unresolved findings in NEXT_FINDINGS.md."
+elif ! grep -q '"passes": *false' "$RESULTS"; then
+  echo "All features pass and the last verdict was PASS."
+fi

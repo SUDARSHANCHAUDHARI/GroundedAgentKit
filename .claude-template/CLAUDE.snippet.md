@@ -20,7 +20,7 @@ A feature is only "passing" after you have:
 The `verify-gate` hook DENIES writes to `feature-status.json` until you have Read evidence this session. Do not try to route around it (no Bash `sed`/`jq` on that file).
 
 ### feature-status.json
-Track each feature: `{ "<feature>": { "passes": false } }`. Flip to `true` only after evidence. The loop runner exits when no `"passes": false` remain.
+Track each feature: `{ "<feature>": { "passes": false } }`. Flip to `true` only after evidence. The loop runner exits when no `"passes": false` remain and the last evaluator verdict was PASS (no `NEXT_FINDINGS.md`).
 
 ### Keep PROGRESS.md current
 After each completed item: check it off, note what you learned, set what's next. Future sessions read this cold.
