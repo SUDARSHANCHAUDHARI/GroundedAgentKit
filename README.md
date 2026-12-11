@@ -27,7 +27,8 @@ It also appends any missing ignore patterns for the loop's ephemeral files (`.cl
 and lists the ones it added. That edits a tracked file — review it before committing.
 
 It **prints** (never clobbers) the two manual merges: a hooks block for `.claude/settings.json`
-and a conventions snippet for `CLAUDE.md`.
+and a conventions snippet for `CLAUDE.md`. A hook or `evaluator.md` that already exists in the
+target is skipped and listed, never overwritten.
 
 ## Usage
 
