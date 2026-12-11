@@ -9,7 +9,7 @@
 # Teaching-grade, not a security boundary. Known gaps: only hooks Write/Edit
 # (a Bash sed/jq rewrite bypasses it); basename match; any evidence read unlocks
 # any row. Tighten per project if you rely on it hard.
-log="${VERIFY_READ_LOG:-./.claude/.evidence-reads}"
+log="${VERIFY_READ_LOG:-${CLAUDE_PROJECT_DIR:-.}/.claude/.evidence-reads}"
 results="${RESULTS_FILE:-feature-status.json}"
 
 input=$(cat)
